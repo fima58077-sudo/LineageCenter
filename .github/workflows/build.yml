@@ -17,7 +17,7 @@ jobs:
         run: |
           shopt -s nullglob
           for z in *.zip; do unzip -o "$z"; done
-          S=$(find . \( -name "settings.gradle" -o -name "settings.gradle.kts" \) -not -path './.git/*' | head -n1)
+          S=$(find . \( -name "settings.gradle" -o -name "settings.gradle.kts" -o -name "build.gradle" -o -name "build.gradle.kts" \) -not -path './.git/*' | sort | head -n1)
           if [ -n "$S" ]; then
             echo "DIR=$(dirname "$S")" >> "$GITHUB_ENV"
           else
@@ -32,12 +32,19 @@ jobs:
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.5
 
       - name: Build Debug APK
         working-directory: ${{ env.DIR }}
         run: |
-          chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon --stacktrace
+          ls -la
+          if [ -f "./gradlew" ]; then
+            chmod +x gradlew
+            ./gradlew assembleDebug --no-daemon --stacktrace
+          else
+            gradle assembleDebug --no-daemon --stacktrace
+          fi
           mkdir -p "$GITHUB_WORKSPACE/out"
           find . -path "*/build/outputs/apk/debug/*.apk" -exec cp {} "$GITHUB_WORKSPACE/out/" \;
 
