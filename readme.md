@@ -4,6 +4,11 @@ Control Center (quick settings panel) in the style of LineageOS 24 / Android 16,
 
 ## Features
 - Panel over all apps: clock, date, brightness slider, tiles, notifications list, settings and power buttons
+- **Split gesture**: swipe down from the top-left to open notifications, from the top-right to open the tiles (can be switched off)
+- **Edit tiles right in the panel**: pencil button → tap a tile to move, resize or remove it, and add hidden tiles (Power menu, Hotspot, Cast, Dark theme, Screenshot and all the others)
+- **Power menu tile** (red): opens the system power menu with Power off / Restart / Emergency. Apps cannot switch the phone off directly without root.
+- **New Year theme**: festive colors, falling snow and a garland of twinkling lights (switches on automatically from Dec 15 to Jan 15, can be changed in Theme)
+- Custom Material 3 Expressive switches (stadium track, growing thumb with a check icon, spring overshoot)
 - **Replaces the system panel**: when the system shade opens, Lineage Center opens instead (and can close the system shade)
 - **Edge trigger**: swipe down from the top edge (can be switched off, area and height are adjustable)
 - **Layout editor**: change size (Small / Wide / Full), order and visibility of every tile, tile height, panel width, show/hide clock, brightness slider, notifications and footer buttons
@@ -26,6 +31,7 @@ Android 13+: for a sideloaded APK open *App info → ⋮ → Allow restricted se
 
 ## System panel detection
 SystemUI window events are matched against keywords (class name or text). The defaults work on many ROMs, but names differ between Android versions and languages.
+Detection reacts to window changes (the notification shade window getting focus), so the panel opens right away, and falls back to keywords from SystemUI announcements. *Fast detection* can be turned off in Buttons.
 If the panel does not open when you pull down the system shade: open *Buttons → Detection log*, pull the system panel once, reopen the page, copy the logged class name / text and add a part of it to *Detection keywords*.
 Closing the system shade uses a dedicated action on Android 12+ and the Back action on older versions.
 If you use both the edge trigger and the system panel, turn the edge trigger off so the system gesture reaches the status bar.
